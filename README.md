@@ -11,7 +11,6 @@ The buttons appear on the login page, on the registration page and in the checko
 
 **With Composer**:
 ```bash
-composer config repositories.social-login vcs https://github.com/mage-os-lab/module-social-login
 composer require mage-os-lab/module-social-login
 bin/magento setup:upgrade
 ```
