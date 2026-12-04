@@ -3,7 +3,7 @@
 Magento 2 / Mage-OS module to sign in or register with **Google, Facebook, LinkedIn and Instagram**.
 The buttons appear on the login page, on the registration page and in the checkout sign-in popup.
 
-- Compatibility: Magento 2.4.6+ / Mage-OS 3.x, PHP 8.1 – 8.5 (tested on Mage-OS 3.5.0, PHP 8.5)
+- Compatibility: Magento 2.4.6+ / Mage-OS 3.x / Mage-OS 4.0, PHP 8.1 – 8.5 (tested on Mage-OS 3.5.0 and 4.0.0, PHP 8.5)
 - No external Composer dependencies
 - Languages: English, Italian, German, French, Spanish, Dutch, Brazilian Portuguese, Simplified Chinese
 
