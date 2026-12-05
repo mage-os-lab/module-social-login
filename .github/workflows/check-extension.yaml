@@ -11,21 +11,16 @@ on:
 # (which cannot resolve magento/* from Packagist) and fails on warnings.
 # There is no integration suite yet (no Test/Integration), so that job is omitted.
 
-env:
-  # The default mirror only proxies magento/* packages; the
-  # mage-os/project-community-edition metapackage lives on repo.mage-os.org.
-  MAGENTO_REPOSITORY: https://repo.mage-os.org/
-
 jobs:
   compute-matrix:
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.supported.outputs.matrix }}
     steps:
-      - uses: graycoreio/github-actions-magento2/supported-version@v8.11.0
+      - uses: graycoreio/github-actions-magento2/supported-version@v9.3.0
         id: supported
         with:
-          project: mage-os
+          project: ecosystem
           include_services: "false"
 
   # Magento2 coding standard installed outside the module, so the module's own
@@ -53,7 +48,7 @@ jobs:
           "$RUNNER_TEMP/phpcs/vendor/bin/phpcs" --standard=Magento2 \
             --runtime-set ignore_warnings_on_exit 1 --report=full,summary .
 
-  # setup:di:compile and the unit suite (Test/Unit) inside a Mage-OS install,
+  # setup:di:compile and the unit suite (Test/Unit) inside a Magento or Mage-OS install,
   # for every supported version.
   check-extension:
     needs: compute-matrix
@@ -64,14 +59,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: graycoreio/github-actions-magento2/setup-magento@v8.11.0
+      - uses: graycoreio/github-actions-magento2/setup-magento@v9.3.0
         id: setup-magento
         with:
           php-version: ${{ matrix.php }}
           tools: composer:v${{ matrix.composer }}
           mode: extension
           magento_version: ${{ matrix.magento }}
-          magento_repository: ${{ env.MAGENTO_REPOSITORY }}
+          magento_repository: ${{ matrix.repository }}
 
       - name: Add extension repository
         working-directory: ${{ steps.setup-magento.outputs.path }}
@@ -89,7 +84,7 @@ jobs:
         working-directory: ${{ steps.setup-magento.outputs.path }}
         run: composer update --no-install
 
-      - uses: graycoreio/github-actions-magento2/cache-magento@v8.11.0
+      - uses: graycoreio/github-actions-magento2/cache-magento@v9.3.0
         with:
           composer_cache_key: ${{ matrix.magento }}
           working-directory: ${{ steps.setup-magento.outputs.path }}
@@ -100,7 +95,7 @@ jobs:
         env:
           COMPOSER_MIRROR_PATH_REPOS: 1
 
-      - uses: graycoreio/github-actions-magento2/setup-di-compile@v8.11.0
+      - uses: graycoreio/github-actions-magento2/setup-di-compile@v9.3.0
         with:
           path: ${{ steps.setup-magento.outputs.path }}
 
