@@ -8,10 +8,8 @@ use MageOS\SocialLogin\Model\Http\HttpClient;
 use MageOS\SocialLogin\Model\Profile;
 use MageOS\SocialLogin\Model\Provider\LinkedIn;
 use PHPUnit\Framework\MockObject\MockObject;
-use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\TestCase;
 
-#[AllowMockObjectsWithoutExpectations]
 class LinkedInTest extends TestCase
 {
     private const REDIRECT = 'https://shop.test/sociallogin/account/callback/provider/linkedin/';

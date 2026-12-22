@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.2] - 2026-12-22
+### Fixed
+- **Test suite portable to PHPUnit 9.6**: the CI ecosystem matrix (Magento Open Source
+  2.4.7-p10, which bundles PHPUnit 9.6) failed because the unit tests used
+  `createMockForIntersectionOfInterfaces()` and the `#[AllowMockObjectsWithoutExpectations]`
+  attribute, both PHPUnit 10+/11+ only. Replaced the intersection mock with a local interface
+  (`ProviderWithIconStub`) and removed the attribute (its absence only adds informational
+  PHPUnit notices under newer PHPUnit, it does not fail the build). Tests are unchanged
+  otherwise.
+
+### CI
+- `check-extension.yaml` now reuses `graycoreio/github-actions-magento2`'s own
+  `check-extension` workflow (v9.5.0, pinned by commit) instead of a bespoke job, and
+  computes the matrix with `project: ecosystem`, so CI also covers Magento Open Source
+  (not just Mage-OS). Added a `composer-audit` job and a Dependabot config (composer,
+  github-actions).
+
 ## [0.4.1] - 2026-12-04
 ### Compatibility
 - **Mage-OS 4.0.0**: verified compatible, no code changes required. `composer require` via

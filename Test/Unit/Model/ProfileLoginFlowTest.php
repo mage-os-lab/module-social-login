@@ -12,10 +12,8 @@ use MageOS\SocialLogin\Model\ProfileLoginFlow;
 use Magento\Customer\Api\Data\CustomerInterface;
 use Magento\Framework\UrlInterface;
 use PHPUnit\Framework\MockObject\MockObject;
-use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\TestCase;
 
-#[AllowMockObjectsWithoutExpectations]
 class ProfileLoginFlowTest extends TestCase
 {
     private CustomerLinker&MockObject $linker;

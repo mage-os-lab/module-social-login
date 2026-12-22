@@ -7,11 +7,9 @@ use MageOS\SocialLogin\Block\Checkout\LayoutProcessor;
 use MageOS\SocialLogin\Model\ButtonsProvider;
 use Magento\Framework\Url\EncoderInterface;
 use Magento\Framework\UrlInterface;
-use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
-#[AllowMockObjectsWithoutExpectations]
 class LayoutProcessorTest extends TestCase
 {
     private ButtonsProvider&MockObject $buttonsProvider;

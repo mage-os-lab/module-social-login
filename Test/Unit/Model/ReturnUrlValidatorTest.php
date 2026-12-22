@@ -7,10 +7,8 @@ use MageOS\SocialLogin\Model\ReturnUrlValidator;
 use Magento\Framework\Url\DecoderInterface;
 use Magento\Framework\Url\HostChecker;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\TestCase;
 
-#[AllowMockObjectsWithoutExpectations]
 class ReturnUrlValidatorTest extends TestCase
 {
     private ReturnUrlValidator $validator;

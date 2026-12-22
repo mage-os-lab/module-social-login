@@ -8,10 +8,8 @@ use MageOS\SocialLogin\Test\Unit\Fake\InMemorySessionBag;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\Math\Random;
 use Magento\Framework\Stdlib\DateTime\DateTime;
-use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\TestCase;
 
-#[AllowMockObjectsWithoutExpectations]
 class StateManagerTest extends TestCase
 {
     private InMemorySessionBag $bag;

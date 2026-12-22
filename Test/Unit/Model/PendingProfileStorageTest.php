@@ -7,10 +7,8 @@ use MageOS\SocialLogin\Model\PendingProfileStorage;
 use MageOS\SocialLogin\Model\Profile;
 use MageOS\SocialLogin\Test\Unit\Fake\InMemorySessionBag;
 use Magento\Framework\Stdlib\DateTime\DateTime;
-use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\TestCase;
 
-#[AllowMockObjectsWithoutExpectations]
 class PendingProfileStorageTest extends TestCase
 {
     private InMemorySessionBag $bag;

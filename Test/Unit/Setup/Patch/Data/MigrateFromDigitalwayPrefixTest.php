@@ -7,11 +7,9 @@ use MageOS\SocialLogin\Setup\Patch\Data\MigrateFromDigitalwayPrefix;
 use Magento\Framework\DB\Adapter\AdapterInterface;
 use Magento\Framework\DB\Select;
 use Magento\Framework\Setup\ModuleDataSetupInterface;
-use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
-#[AllowMockObjectsWithoutExpectations]
 class MigrateFromDigitalwayPrefixTest extends TestCase
 {
     private AdapterInterface&MockObject $connection;

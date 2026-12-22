@@ -10,11 +10,9 @@ use Magento\Framework\DB\Adapter\DuplicateException;
 use Magento\Framework\DB\Select;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\Model\ResourceModel\Db\Context;
-use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
-#[AllowMockObjectsWithoutExpectations]
 class IdentityTest extends TestCase
 {
     private AdapterInterface&MockObject $connection;
