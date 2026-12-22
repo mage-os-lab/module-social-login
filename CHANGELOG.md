@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.4] - 2026-12-22
+### Fixed
+- **`integration_test` CI job failed**: the reusable `check-extension` workflow runs it by
+  default for every extension, but this module has no `Test/Integration` suite, so PHPUnit
+  found an empty test directory and exited with an error. Added `.github/check-extension.json`
+  disabling that job, the same way other Mage-OS extensions opt out of jobs with nothing to
+  run.
+
 ## [0.4.3] - 2026-12-22
 ### Fixed
 - **`#[DataProvider]` attribute silently ignored under PHPUnit 9.6**: PHPUnit 9.6 (bundled by
