@@ -3,21 +3,13 @@ declare(strict_types=1);
 
 namespace MageOS\SocialLogin\Test\Unit\Model;
 
-use MageOS\SocialLogin\Api\ProviderIconInterface;
 use MageOS\SocialLogin\Api\ProviderInterface;
 use MageOS\SocialLogin\Model\ButtonsProvider;
 use MageOS\SocialLogin\Model\ProviderPool;
+use MageOS\SocialLogin\Test\Unit\Fake\ProviderWithIconStubInterface;
 use Magento\Framework\UrlInterface;
 use Magento\Framework\View\Asset\Repository as AssetRepository;
 use PHPUnit\Framework\TestCase;
-
-/**
- * Mockable combination of the two interfaces, portable across PHPUnit versions
- * (createMockForIntersectionOfInterfaces() needs PHPUnit 10.1+).
- */
-interface ProviderWithIconStub extends ProviderInterface, ProviderIconInterface
-{
-}
 
 class ButtonsProviderTest extends TestCase
 {
@@ -53,7 +45,7 @@ class ButtonsProviderTest extends TestCase
 
     private function providerWithIcon(string $code, string $icon): ProviderInterface
     {
-        $provider = $this->createMock(ProviderWithIconStub::class);
+        $provider = $this->createMock(ProviderWithIconStubInterface::class);
         $provider->method('getCode')->willReturn($code);
         $provider->method('getLabel')->willReturn(ucfirst($code));
         $provider->method('getIcon')->willReturn($icon);

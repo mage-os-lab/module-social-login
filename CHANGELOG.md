@@ -4,6 +4,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.3] - 2026-12-22
+### Fixed
+- **`#[DataProvider]` attribute silently ignored under PHPUnit 9.6**: PHPUnit 9.6 (bundled by
+  Magento Open Source 2.4.7-p10/2.4.8-p5/2.4.9) does not read the PHPUnit 10+/11+
+  `#[DataProvider(...)]` attribute on its own; without the matching legacy `@dataProvider`
+  PHPDoc tag, the provider method is never called and the test runs with zero arguments,
+  failing with `ArgumentCountError`. Added the `@dataProvider` tag alongside the attribute in
+  `InstagramTest::testFetchProfileAcceptsBothTokenFormats` and
+  `ReturnUrlValidatorTest::testRejectedUrls`, the project's only two uses of the attribute.
+- **`composer-audit` CI job couldn't resolve any `magento/*` package**: `magento/framework`
+  and the `magento/module-*` packages this module requires are not published on Packagist;
+  `composer.json` now also declares the Mage-OS Composer mirror
+  (`https://mirror.mage-os.org/`) as a repository, as every other Mage-OS extension does.
+- **`coding-standard` CI job failed on pre-existing style warnings**: the new
+  `check-extension` reusable workflow fails the build on any PHPCS warning, unlike the
+  project's previous bespoke job, which only reported them. Added a `.phpcs.xml.dist` that
+  keeps warnings non-blocking and excludes the one rule that conflicts with this project's
+  policy of not writing a comment unless the code alone would not explain why
+  (`Magento2.Annotation.MethodAnnotationStructure.NoCommentBlock`, "comment block is
+  missing" on every undocumented method/constructor).
+- Moved the `ProviderWithIconStub` test-only interface (introduced in 0.4.2) into its own
+  file, `Test/Unit/Fake/ProviderWithIconStubInterface.php`, named with the `Interface` suffix:
+  PHPCS's `Magento2` standard requires both ("each interface must be in a file by itself").
+
 ## [0.4.2] - 2026-12-22
 ### Fixed
 - **Test suite portable to PHPUnit 9.6**: the CI ecosystem matrix (Magento Open Source

@@ -47,6 +47,9 @@ class ReturnUrlValidatorTest extends TestCase
         ];
     }
 
+    /**
+     * @dataProvider rejectedUrls
+     */
     #[DataProvider('rejectedUrls')]
     public function testRejectedUrls(?string $url): void
     {

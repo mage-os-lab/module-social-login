@@ -61,6 +61,7 @@ class InstagramTest extends TestCase
 
     /**
      * @param array<string, mixed> $tokenResponse
+     * @dataProvider tokenResponses
      */
     #[DataProvider('tokenResponses')]
     public function testFetchProfileAcceptsBothTokenFormats(array $tokenResponse): void

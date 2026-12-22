@@ -23,6 +23,12 @@
     "replace": {
         "digitalway/module-social-login": "*"
     },
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://mirror.mage-os.org/"
+        }
+    ],
     "autoload": {
         "files": ["registration.php"],
         "psr-4": {
