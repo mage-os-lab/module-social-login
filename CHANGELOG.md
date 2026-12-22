@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.5] - 2026-12-22
+### Changed
+- CI: bump `shivammathur/setup-php` from 2.40.0 to 2.41.0 (same update Dependabot was
+  proposing in PR #12, applied directly since the workflow had since been rewritten).
+
 ## [0.4.4] - 2026-12-22
 ### Fixed
 - **`integration_test` CI job failed**: the reusable `check-extension` workflow runs it by
