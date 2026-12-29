@@ -204,6 +204,22 @@ The `client_secret` field **must** use the `Encrypted` backend model: the module
 it. The `RedirectUri` frontend model shows the callback URL to copy into the provider console
 (`https://<domain>/sociallogin/account/callback/provider/gitlab/`).
 
+Declare the type of the two credentials in the `di.xml` of step 3, so that `bin/magento app:config:dump`
+does not write them to `app/etc/config.php`:
+
+```xml
+<type name="Magento\Config\Model\Config\TypePool">
+    <arguments>
+        <argument name="sensitive" xsi:type="array">
+            <item name="mageos_sociallogin/gitlab/client_secret" xsi:type="string">1</item>
+        </argument>
+        <argument name="environment" xsi:type="array">
+            <item name="mageos_sociallogin/gitlab/client_id" xsi:type="string">1</item>
+        </argument>
+    </arguments>
+</type>
+```
+
 ## 5. Icon
 
 Put the icon in `app/code/Vendor/GitLabLogin/view/frontend/web/images/gitlab.svg` and return its
