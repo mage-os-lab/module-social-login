@@ -41,6 +41,12 @@ class CustomerCreator
         $passwordHash = $this->encryptor->getHash($this->random->getRandomString(32), true);
         $saved = $this->customerRepository->save($this->newCustomer($profile), $passwordHash);
 
+        // With "Require Emails Confirmation" the core gives every new customer a confirmation key.
+        if ($saved->getConfirmation()) {
+            $saved->setConfirmation(null);
+            $saved = $this->customerRepository->save($saved);
+        }
+
         try {
             if ($this->accountManagement instanceof AccountManagement
                 || method_exists($this->accountManagement, 'changeResetPasswordLinkToken')

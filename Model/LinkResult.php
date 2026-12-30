@@ -7,8 +7,10 @@ use Magento\Customer\Api\Data\CustomerInterface;
 
 class LinkResult
 {
-    private function __construct(public readonly ?CustomerInterface $customer)
-    {
+    private function __construct(
+        public readonly ?CustomerInterface $customer,
+        public readonly string $reason = ''
+    ) {
     }
 
     public static function loggedIn(CustomerInterface $customer): self
@@ -16,10 +18,14 @@ class LinkResult
         return new self($customer);
     }
 
-    /** Customer input needed (missing/unverified email or missing names). */
-    public static function pending(): self
+    /**
+     * Customer input needed (missing/unverified email, missing names or details refused by Magento).
+     *
+     * @param string $reason Why Magento refused the details, shown to the customer
+     */
+    public static function pending(string $reason = ''): self
     {
-        return new self(null);
+        return new self(null, $reason);
     }
 
     public function isPending(): bool

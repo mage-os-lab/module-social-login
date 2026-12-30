@@ -78,6 +78,27 @@ class CustomerCreatorTest extends TestCase
         self::assertSame($saved, $this->creator->createVerified($this->profile()));
     }
 
+    public function testCreateVerifiedConfirmsTheAccountWhenConfirmationIsRequired(): void
+    {
+        $unconfirmed = $this->savedCustomer();
+        $unconfirmed->method('getConfirmation')->willReturn('confirmation-key');
+        $unconfirmed->expects(self::once())->method('setConfirmation')->with(null);
+        $confirmed = $this->savedCustomer();
+        $saves = [];
+        $this->repository->expects(self::exactly(2))->method('save')->willReturnCallback(
+            static function (CustomerInterface $customer, ?string $hash = null) use (&$saves, $unconfirmed, $confirmed) {
+                $saves[] = [$customer, $hash];
+
+                return count($saves) === 1 ? $unconfirmed : $confirmed;
+            }
+        );
+        $this->emailNotification->expects(self::once())->method('newAccount')
+            ->with($confirmed, EmailNotificationInterface::NEW_ACCOUNT_EMAIL_REGISTERED_NO_PASSWORD, '', 1);
+
+        self::assertSame($confirmed, $this->creator->createVerified($this->profile()));
+        self::assertSame([[$this->customer, 'HASH'], [$unconfirmed, null]], $saves);
+    }
+
     public function testCreateVerifiedSurvivesWelcomeEmailFailure(): void
     {
         $saved = $this->savedCustomer();

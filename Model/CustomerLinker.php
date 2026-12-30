@@ -7,6 +7,7 @@ use MageOS\SocialLogin\Model\ResourceModel\Identity;
 use Magento\Customer\Api\CustomerRepositoryInterface;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\Exception\NoSuchEntityException;
+use Magento\Framework\Validator\Exception as ValidatorException;
 use Magento\Store\Model\StoreManagerInterface;
 
 class CustomerLinker
@@ -23,7 +24,8 @@ class CustomerLinker
      * 1. known identity -> that customer
      * 2. verified email + existing customer -> link
      * 3. verified email + no customer + first and last name -> create and link
-     * otherwise -> pending (completion form). Never link on an unverified email.
+     * otherwise, or if Magento refuses the details -> pending (completion form).
+     * Never link on an unverified email.
      *
      * @throws LocalizedException
      */
@@ -46,7 +48,12 @@ class CustomerLinker
             if (!$profile->hasNames()) {
                 return LinkResult::pending();
             }
-            $customer = $this->creator->createVerified($profile);
+            try {
+                $customer = $this->creator->createVerified($profile);
+            } catch (ValidatorException $e) {
+                // E.g. a last name like "Rossi (She/Her)": the customer can correct it in the form.
+                return LinkResult::pending($e->getMessage());
+            }
         }
 
         $this->link((int) $customer->getId(), $profile);

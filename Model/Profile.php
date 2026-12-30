@@ -31,11 +31,13 @@ class Profile
 
     /**
      * Data entered by the user in the completion form: the email is NOT
-     * verified by the provider.
+     * verified by the provider, unless it is the one the provider has verified.
      */
     public function withContactData(string $email, string $firstname, string $lastname): self
     {
-        return new self($this->provider, $this->providerUserId, $email, false, $firstname, $lastname);
+        $emailVerified = $this->hasVerifiedEmail() && $email === $this->email;
+
+        return new self($this->provider, $this->providerUserId, $email, $emailVerified, $firstname, $lastname);
     }
 
     /**

@@ -94,7 +94,9 @@ class CompleteEmailPost implements HttpPostActionInterface
         $profile = $pending->profile->withContactData($email, $firstname, $lastname);
 
         try {
-            $customer = $this->creator->createUnverified($profile);
+            $customer = $profile->hasVerifiedEmail()
+                ? $this->creator->createVerified($profile)
+                : $this->creator->createUnverified($profile);
             $this->linker->link((int) $customer->getId(), $profile);
             $this->pendingStorage->clear();
 

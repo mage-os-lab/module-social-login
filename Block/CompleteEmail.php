@@ -40,6 +40,16 @@ class CompleteEmail extends Template
         return $this->providerPool->get($code)?->getLabel() ?? ucfirst($code);
     }
 
+    /**
+     * A verified email with both names reaches this form only when Magento refused the details.
+     */
+    public function hasRefusedDetails(): bool
+    {
+        $profile = $this->getPending()?->profile;
+
+        return $profile !== null && $profile->hasVerifiedEmail() && $profile->hasNames();
+    }
+
     public function getEmail(): string
     {
         $pending = $this->getPending();

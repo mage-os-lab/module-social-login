@@ -11,6 +11,7 @@ use Magento\Customer\Api\CustomerRepositoryInterface;
 use Magento\Customer\Api\Data\CustomerInterface;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\Exception\NoSuchEntityException;
+use Magento\Framework\Validator\Exception as ValidatorException;
 use Magento\Store\Api\Data\StoreInterface;
 use Magento\Store\Model\StoreManagerInterface;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -104,6 +105,32 @@ class CustomerLinkerTest extends TestCase
         $profile = new Profile('google', '42', 'cher@x.it', true, 'Cher', '');
 
         self::assertTrue($this->linker->resolve($profile)->isPending());
+    }
+
+    public function testDetailsRefusedByMagentoGoPendingWithTheReason(): void
+    {
+        $this->identity->method('findCustomerId')->willReturn(null);
+        $this->repository->method('get')->willThrowException(new NoSuchEntityException());
+        $this->creator->method('createVerified')->willThrowException(
+            new ValidatorException(null, null, [['lastname' => 'Last Name is not valid!']])
+        );
+        $this->identity->expects(self::never())->method('link');
+
+        $result = $this->linker->resolve(new Profile('linkedin', '42', 'a@x.it', true, 'Anna', 'Rossi (She/Her)'));
+
+        self::assertTrue($result->isPending());
+        self::assertSame('Last Name is not valid!', $result->reason);
+    }
+
+    public function testOtherErrorsOfTheCreationAreNotHidden(): void
+    {
+        $this->identity->method('findCustomerId')->willReturn(null);
+        $this->repository->method('get')->willThrowException(new NoSuchEntityException());
+        $this->creator->method('createVerified')->willThrowException(new LocalizedException(__('Other error')));
+
+        $this->expectException(LocalizedException::class);
+        $this->expectExceptionMessage('Other error');
+        $this->linker->resolve($this->profile('new@x.it', true));
     }
 
     public function testLinkRefusesSecondAccountOfSameProvider(): void

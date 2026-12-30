@@ -16,6 +16,7 @@
 "Continue with %1","Continue with %1"
 "Or sign in with","Or sign in with"
 "%1 did not provide all the required details. Fill in the fields to finish signing in.","%1 did not provide all the required details. Fill in the fields to finish signing in."
+"Some details from %1 were not accepted. Correct the fields to finish signing in.","Some details from %1 were not accepted. Correct the fields to finish signing in."
 "Email","Email"
 "First Name","First Name"
 "Last Name","Last Name"

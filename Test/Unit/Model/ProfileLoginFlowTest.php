@@ -10,6 +10,7 @@ use MageOS\SocialLogin\Model\PendingProfileStorage;
 use MageOS\SocialLogin\Model\Profile;
 use MageOS\SocialLogin\Model\ProfileLoginFlow;
 use Magento\Customer\Api\Data\CustomerInterface;
+use Magento\Framework\Message\ManagerInterface;
 use Magento\Framework\UrlInterface;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
@@ -19,6 +20,7 @@ class ProfileLoginFlowTest extends TestCase
     private CustomerLinker&MockObject $linker;
     private LoginHandler&MockObject $loginHandler;
     private PendingProfileStorage&MockObject $storage;
+    private ManagerInterface&MockObject $messageManager;
     private ProfileLoginFlow $flow;
 
     protected function setUp(): void
@@ -29,7 +31,15 @@ class ProfileLoginFlowTest extends TestCase
         $url = $this->createMock(UrlInterface::class);
         $url->method('getUrl')->willReturnCallback(static fn (string $route): string => 'https://shop.test/' . $route . '/');
 
-        $this->flow = new ProfileLoginFlow($this->linker, $this->loginHandler, $this->storage, $url);
+        $this->messageManager = $this->createMock(ManagerInterface::class);
+
+        $this->flow = new ProfileLoginFlow(
+            $this->linker,
+            $this->loginHandler,
+            $this->storage,
+            $url,
+            $this->messageManager
+        );
     }
 
     public function testPendingProfileIsStoredAndUserSentToCompletionForm(): void
@@ -38,10 +48,24 @@ class ProfileLoginFlowTest extends TestCase
         $this->linker->method('resolve')->willReturn(LinkResult::pending());
         $this->storage->expects(self::once())->method('save')->with($profile, 'https://shop.test/checkout/');
         $this->loginHandler->expects(self::never())->method('login');
+        $this->messageManager->expects(self::never())->method('addErrorMessage');
 
         self::assertSame(
             'https://shop.test/sociallogin/account/completeemail/',
             $this->flow->complete($profile, 'https://shop.test/checkout/')
+        );
+    }
+
+    public function testCompletionFormSaysWhyTheDetailsWereRefused(): void
+    {
+        $profile = new Profile('linkedin', '42', 'a@x.it', true, 'Anna', 'Rossi (She/Her)');
+        $this->linker->method('resolve')->willReturn(LinkResult::pending('Last Name is not valid!'));
+        $this->storage->expects(self::once())->method('save')->with($profile, '');
+        $this->messageManager->expects(self::once())->method('addErrorMessage')->with('Last Name is not valid!');
+
+        self::assertSame(
+            'https://shop.test/sociallogin/account/completeemail/',
+            $this->flow->complete($profile, '')
         );
     }
 

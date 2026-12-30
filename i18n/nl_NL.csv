@@ -16,6 +16,7 @@
 "Continue with %1","Doorgaan met %1"
 "Or sign in with","Of log in met"
 "%1 did not provide all the required details. Fill in the fields to finish signing in.","%1 heeft niet alle benodigde gegevens verstrekt. Vul de velden in om het inloggen te voltooien."
+"Some details from %1 were not accepted. Correct the fields to finish signing in.","Sommige gegevens van %1 zijn niet geaccepteerd. Corrigeer de velden om het inloggen te voltooien."
 "Email","E-mailadres"
 "First Name","Voornaam"
 "Last Name","Achternaam"
