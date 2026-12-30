@@ -11,4 +11,21 @@
             </argument>
         </arguments>
     </type>
+    <!-- app:config:dump writes these values to env.php and not to config.php, which is usually committed. -->
+    <type name="Magento\Config\Model\Config\TypePool">
+        <arguments>
+            <argument name="sensitive" xsi:type="array">
+                <item name="mageos_sociallogin/google/client_secret" xsi:type="string">1</item>
+                <item name="mageos_sociallogin/facebook/client_secret" xsi:type="string">1</item>
+                <item name="mageos_sociallogin/linkedin/client_secret" xsi:type="string">1</item>
+                <item name="mageos_sociallogin/instagram/client_secret" xsi:type="string">1</item>
+            </argument>
+            <argument name="environment" xsi:type="array">
+                <item name="mageos_sociallogin/google/client_id" xsi:type="string">1</item>
+                <item name="mageos_sociallogin/facebook/client_id" xsi:type="string">1</item>
+                <item name="mageos_sociallogin/linkedin/client_id" xsi:type="string">1</item>
+                <item name="mageos_sociallogin/instagram/client_id" xsi:type="string">1</item>
+            </argument>
+        </arguments>
+    </type>
 </config>

@@ -52,6 +52,9 @@ bin/magento config:set mageos_sociallogin/facebook/graph_version v24.0
 To keep the values out of the database (e.g. per environment), use `--lock-env` to write them to
 `app/etc/env.php` instead.
 
+`bin/magento app:config:dump` writes the client IDs and the (encrypted) client secrets to
+`app/etc/env.php`, never to `app/etc/config.php`, which is usually committed.
+
 ## Redirect URI
 
 Each provider needs the redirect (callback) URI registered in its console. The admin shows it,
