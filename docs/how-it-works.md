@@ -36,6 +36,7 @@ Customer resolution (see below)  ──►  signed in and redirected to the retu
 | Verified email, a customer with that email exists | Link the profile and sign in |
 | Verified email, no customer, first and last name known | Create the customer, link and sign in |
 | Email missing or not verified, or names missing for a new customer | "Complete sign-in" form |
+| Magento refuses the details of a new customer, e.g. a last name like `Rossi (She/Her)` | "Complete sign-in" form, with the reason |
 
 The rule that matters for security: **a profile is never linked to an existing account on an
 email that the provider has not verified.** Only Google and LinkedIn report verification
@@ -48,7 +49,8 @@ is kept in the session for 30 minutes.
 
 - **New email**: the customer is created with Magento's standard registration flow, so the
   *Require Emails Confirmation* setting is honoured: if it is on, the customer must confirm the
-  email before signing in.
+  email before signing in. An email already verified by the provider and left unchanged in the form
+  needs no confirmation.
 - **Email of an existing account**: no automatic linking. The customer is asked to sign in with
   their password; after a successful sign-in with that email (`customer_data_object_login` event)
   the social profile is linked to the account.
@@ -56,7 +58,8 @@ is kept in the session for 30 minutes.
 ### Accounts created from a verified email
 
 They get a random password and the standard welcome email with a *set your password* link, so the
-customer can later sign in with email and password as well.
+customer can later sign in with email and password as well. They are already confirmed, also with
+*Require Emails Confirmation* on, because the provider has verified the email.
 
 ## Identity table
 

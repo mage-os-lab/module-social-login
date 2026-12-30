@@ -36,6 +36,14 @@ class ProfileTest extends TestCase
         self::assertSame('99', $completed->providerUserId);
     }
 
+    public function testWithContactDataKeepsTheVerificationOfAnUnchangedEmail(): void
+    {
+        $profile = new Profile('linkedin', '7', 'a@b.it', true, 'Anna', 'Rossi (She/Her)');
+
+        self::assertTrue($profile->withContactData('a@b.it', 'Anna', 'Rossi')->hasVerifiedEmail());
+        self::assertFalse($profile->withContactData('other@b.it', 'Anna', 'Rossi')->hasVerifiedEmail());
+    }
+
     public function testHasVerifiedEmail(): void
     {
         self::assertTrue((new Profile('g', '1', 'a@b.it', true, 'A', 'B'))->hasVerifiedEmail());

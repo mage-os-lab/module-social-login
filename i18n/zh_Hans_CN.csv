@@ -16,6 +16,7 @@
 "Continue with %1","使用 %1 继续"
 "Or sign in with","或使用以下方式登录"
 "%1 did not provide all the required details. Fill in the fields to finish signing in.","%1 未提供所有必需信息。请填写以下字段以完成登录。"
+"Some details from %1 were not accepted. Correct the fields to finish signing in.","%1 提供的部分信息未被接受。请更正以下字段以完成登录。"
 "Email","邮箱"
 "First Name","名字"
 "Last Name","姓氏"

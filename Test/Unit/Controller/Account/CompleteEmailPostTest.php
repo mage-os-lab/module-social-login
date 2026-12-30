@@ -30,6 +30,7 @@ class CompleteEmailPostTest extends TestCase
 {
     private const FORM_ROUTE = 'sociallogin/account/completeemail';
 
+    private PendingLogin $pending;
     private PendingProfileStorage&MockObject $pendingStorage;
     private CustomerRepositoryInterface&MockObject $repository;
     private CustomerCreator&MockObject $creator;
@@ -45,10 +46,9 @@ class CompleteEmailPostTest extends TestCase
         $request = $this->createMock(RequestInterface::class);
         $request->method('getParam')->willReturnCallback(static fn (string $key) => $params[$key] ?? null);
 
+        $this->pending = new PendingLogin(new Profile('instagram', '555', null, false, 'mario.shop', ''), '', null);
         $this->pendingStorage = $this->createMock(PendingProfileStorage::class);
-        $this->pendingStorage->method('get')->willReturn(
-            new PendingLogin(new Profile('instagram', '555', null, false, 'mario.shop', ''), '', null)
-        );
+        $this->pendingStorage->method('get')->willReturnCallback(fn (): PendingLogin => $this->pending);
 
         $store = $this->createMock(StoreInterface::class);
         $store->method('getWebsiteId')->willReturn(1);
@@ -82,6 +82,30 @@ class CompleteEmailPostTest extends TestCase
             $this->messageManager,
             $this->logger
         );
+    }
+
+    public function testEmailVerifiedByTheProviderAndUnchangedCreatesAConfirmedAccount(): void
+    {
+        $this->pending = new PendingLogin(new Profile('google', '7', 'new@x.it', true, 'Mario', ''), '', null);
+        $this->repository->method('get')->willThrowException(new NoSuchEntityException());
+        $this->creator->expects(self::once())->method('createVerified')
+            ->with(new Profile('google', '7', 'new@x.it', true, 'Mario', 'Rossi'))
+            ->willReturn($this->createMock(CustomerInterface::class));
+        $this->creator->expects(self::never())->method('createUnverified');
+
+        self::assertSame($this->redirect, $this->controller->execute());
+    }
+
+    public function testEmailChangedInTheFormIsNotVerified(): void
+    {
+        $this->pending = new PendingLogin(new Profile('google', '7', 'old@x.it', true, 'Mario', ''), '', null);
+        $this->repository->method('get')->willThrowException(new NoSuchEntityException());
+        $this->creator->expects(self::never())->method('createVerified');
+        $this->creator->expects(self::once())->method('createUnverified')
+            ->with(new Profile('google', '7', 'new@x.it', false, 'Mario', 'Rossi'))
+            ->willReturn($this->createMock(CustomerInterface::class));
+
+        self::assertSame($this->redirect, $this->controller->execute());
     }
 
     public function testDatabaseErrorWhileLinkingShowsGenericMessageInsteadOfErrorPage(): void

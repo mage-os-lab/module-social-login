@@ -16,6 +16,7 @@
 "Continue with %1","Continuar com %1"
 "Or sign in with","Ou entre com"
 "%1 did not provide all the required details. Fill in the fields to finish signing in.","%1 não nos forneceu todos os dados necessários. Preencha os campos para concluir o login."
+"Some details from %1 were not accepted. Correct the fields to finish signing in.","Alguns dados fornecidos por %1 não foram aceitos. Corrija os campos para concluir o login."
 "Email","E-mail"
 "First Name","Nome"
 "Last Name","Sobrenome"

@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace MageOS\SocialLogin\Model;
 
 use Magento\Framework\Exception\LocalizedException;
+use Magento\Framework\Message\ManagerInterface;
 use Magento\Framework\UrlInterface;
 
 /**
@@ -16,7 +17,8 @@ class ProfileLoginFlow
         private readonly CustomerLinker $linker,
         private readonly LoginHandler $loginHandler,
         private readonly PendingProfileStorage $pendingStorage,
-        private readonly UrlInterface $url
+        private readonly UrlInterface $url,
+        private readonly ManagerInterface $messageManager
     ) {
     }
 
@@ -30,6 +32,9 @@ class ProfileLoginFlow
 
         if ($result->isPending()) {
             $this->pendingStorage->save($profile, $returnUrl);
+            if ($result->reason !== '') {
+                $this->messageManager->addErrorMessage($result->reason);
+            }
 
             return $this->url->getUrl('sociallogin/account/completeemail');
         }

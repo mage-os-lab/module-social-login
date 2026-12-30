@@ -4,12 +4,18 @@
 if ($block->getPending() === null) {
     return;
 }
-?>
-<div class="dw-social-login-complete">
-    <p><?= $escaper->escapeHtml(__(
+$intro = $block->hasRefusedDetails()
+    ? __(
+        'Some details from %1 were not accepted. Correct the fields to finish signing in.',
+        $block->getProviderLabel()
+    )
+    : __(
         '%1 did not provide all the required details. Fill in the fields to finish signing in.',
         $block->getProviderLabel()
-    )) ?></p>
+    );
+?>
+<div class="dw-social-login-complete">
+    <p><?= $escaper->escapeHtml($intro) ?></p>
     <form class="form" id="dw-social-login-complete-form" method="post"
           action="<?= $escaper->escapeUrl($block->getPostUrl()) ?>"
           data-mage-init='{"validation":{}}'>
